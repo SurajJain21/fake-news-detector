@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fake News Detector – Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="dash-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="logo-icon">🔍</span>
+        <span class="header-title">Fake News <strong>Detector</strong></span>
+      </div>
+      <div class="header-right">
+        <span class="welcome-msg" id="welcomeMsg">Welcome!</span>
+        <button class="btn-logout" onclick="logout()">Logout ↩</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="dash-main">
+
+    <!-- Hero Tagline -->
+    <section class="hero-section">
+      <h2 class="hero-title">Verify Before You Share</h2>
+      <p class="hero-sub">Paste a URL or article text below — our system will analyze credibility instantly.</p>
+    </section>
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <div class="input-card">
+
+        <!-- Tab Switcher -->
+        <div class="input-tabs">
+          <button class="itab active" id="urlTabBtn" onclick="switchInputTab('url')">
+            🔗 Paste News URL
+          </button>
+          <button class="itab" id="articleTabBtn" onclick="switchInputTab('article')">
+            📝 Paste Article Text
+          </button>
+        </div>
+
+        <!-- URL Input -->
+        <div id="urlInput" class="input-panel active-panel">
+          <div class="input-wrap big">
+            <span class="input-icon">🌐</span>
+            <input type="url" id="newsUrl" placeholder="https://example.com/some-news-article" autocomplete="off"/>
+          </div>
+          <p class="input-hint">Tip: Paste the full URL including https://</p>
+        </div>
+
+        <!-- Article Text Input -->
+        <div id="articleInput" class="input-panel">
+          <textarea id="newsArticle" placeholder="Paste or type the news article content here...&#10;&#10;Example: Scientists discover shocking 100% cure for all diseases..."></textarea>
+          <div class="textarea-meta">
+            <span id="charCount">0 characters</span>
+            <span id="wordCount">0 words</span>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button class="btn-check" id="checkBtn" onclick="checkAuthenticity()">
+          <span id="checkBtnText">🔍 Check Authenticity</span>
+          <div class="btn-loader" id="btnLoader"></div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Result Section (hidden until check runs) -->
+    <section class="result-section" id="resultSection">
+      <div class="result-card">
+
+        <!-- Result Header -->
+        <div class="result-header">
+          <div class="result-badge" id="resultBadge">–</div>
+          <div class="result-meta">
+            <h3 class="result-label" id="resultLabel">Analyzing…</h3>
+            <p class="result-date" id="resultDate"></p>
+          </div>
+        </div>
+
+        <!-- Credibility Score Bar -->
+        <div class="score-section">
+          <div class="score-row">
+            <span class="score-title">Credibility Score</span>
+            <span class="score-val" id="scoreVal">–</span>
+          </div>
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <div class="score-markers">
+            <span>Fake</span><span>Suspicious</span><span>Likely Real</span>
+          </div>
+        </div>
+
+        <!-- Analysis Details -->
+        <div class="analysis-grid">
+          <div class="analysis-box" id="analysisFlags">
+            <h4>⚠️ Suspicious Signals</h4>
+            <div class="flags-list" id="flagsList">None detected.</div>
+          </div>
+          <div class="analysis-box" id="analysisHighlights">
+            <h4>🔴 Highlighted Content</h4>
+            <div class="highlight-text" id="highlightText">–</div>
+          </div>
+        </div>
+
+        <!-- Explanation -->
+        <div class="explanation-box" id="explanationBox">
+          <h4>📋 Analysis Summary</h4>
+          <p id="explanationText"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" id="historySection">
+      <div class="history-header">
+        <h3>🕘 Previous Checks</h3>
+        <button class="btn-clear" onclick="clearHistory()">Clear History</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="no-history">No previous checks yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
